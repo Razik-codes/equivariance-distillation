@@ -1,19 +1,28 @@
 import pytest
 import torch
+from torch.utils.data import Subset
 
 from equidistill.data import (
     ANGLE_RANGE,
+    FULL_ROTATION_RANGE,
     IN_DIST_TEST_ANGLE_SEED,
     MNIST_MEAN,
     MNIST_STD,
     VAL_ANGLE_SEED,
+    LeakageError,
     bilinear_rotate,
     fixed_angles,
+    fresh_angle,
+    in_distribution_test_dataset,
+    load_mnist,
     load_split,
     make_split,
     normalise,
     rotate,
+    rotated_test_dataset,
     train_dataset,
+    training_in_progress,
+    training_loader,
     val_dataset,
 )
 
@@ -87,6 +96,56 @@ def test_train_angles_are_fresh_but_seeded():
     torch.manual_seed(0)
     repeated, _ = dataset[0]
     assert torch.equal(first, repeated)
+
+
+def test_full_rotation_range_covers_large_angles():
+    torch.manual_seed(0)
+    angles = torch.tensor([fresh_angle(FULL_ROTATION_RANGE) for _ in range(2000)])
+    assert angles.min() >= -180.0 and angles.max() <= 180.0
+    assert angles.min() < -150.0 and angles.max() > 150.0
+
+
+def test_train_dataset_angle_range_defaults_to_in_distribution():
+    assert train_dataset().angle_range == ANGLE_RANGE
+    assert train_dataset(FULL_ROTATION_RANGE).angle_range == FULL_ROTATION_RANGE
+
+
+@pytest.mark.parametrize(
+    "load_test_set",
+    [
+        lambda: load_mnist(train=False),
+        in_distribution_test_dataset,
+        lambda: rotated_test_dataset(90.0),
+    ],
+    ids=["load_mnist", "in_distribution", "rotated"],
+)
+def test_test_set_is_refused_during_training(load_test_set):
+    with training_in_progress():
+        with pytest.raises(LeakageError):
+            load_test_set()
+        load_mnist(train=True)
+    load_test_set()
+
+
+def test_guard_is_released_after_a_crash():
+    with pytest.raises(ZeroDivisionError):
+        with training_in_progress():
+            1 / 0
+    load_mnist(train=False)
+
+
+def first_batch(seed, global_seed):
+    dataset = Subset(train_dataset(), range(64))
+    torch.manual_seed(global_seed)
+    return next(iter(training_loader(dataset, batch_size=16, seed=seed, num_workers=2)))
+
+
+def test_training_loader_depends_only_on_its_seed():
+    images, labels = first_batch(seed=0, global_seed=1)
+    same_images, same_labels = first_batch(seed=0, global_seed=2)
+    other_images, _ = first_batch(seed=1, global_seed=1)
+    assert torch.equal(images, same_images) and torch.equal(labels, same_labels)
+    assert not torch.equal(images, other_images)
 
 
 def test_l_shape_rotations_are_all_distinct():

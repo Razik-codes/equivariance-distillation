@@ -5,6 +5,7 @@ __pycache__/
 
 # Datasets and model weights
 data/
+checkpoints/
 *.pt
 *.pth
 *.ckpt
