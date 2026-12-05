@@ -23,6 +23,7 @@ _CUDA_INITIALISED_BEFORE_CUBLAS_CONFIG = (
 os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 
 DETERMINISTIC_CUBLAS_CONFIGS = (":4096:8", ":16:8")
+FP32_PRECISION = "ieee"
 CHECKPOINT_DIR = data.REPO_ROOT / "checkpoints"
 MODEL_FACTORIES = {"student": student, "teacher_g": TeacherG, "teacher_n": teacher_n}
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -98,6 +99,11 @@ def set_determinism(enabled):
         check_cublas_config()
     torch.use_deterministic_algorithms(enabled)
     torch.backends.cudnn.benchmark = False
+
+
+def set_numerics():
+    torch.backends.cudnn.conv.fp32_precision = FP32_PRECISION
+    torch.backends.cuda.matmul.fp32_precision = FP32_PRECISION
 
 
 def build_model(config):
@@ -190,6 +196,7 @@ def train(config, train_set=None, val_set=None):
         if DEVICE.type == "cuda":
             torch.cuda.reset_peak_memory_stats()
         set_determinism(config.deterministic)
+        set_numerics()
 
         model = build_model(config).to(DEVICE)
         teacher = load_frozen_teacher(config.teacher_checkpoint) if config.is_kd else None

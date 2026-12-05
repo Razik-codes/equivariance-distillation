@@ -16,7 +16,7 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
 from equidistill import data
-from equidistill.train import DEVICE, load_checkpoint, peak_memory_mb
+from equidistill.train import DEVICE, load_checkpoint, peak_memory_mb, set_numerics
 
 EVAL_BATCH_SIZE = 250
 REFERENCE_ANGLE = 0.0
@@ -144,6 +144,7 @@ def evaluate_model(model, in_dist_set, rotated_sets, num_workers=2):
 
 def evaluate_checkpoint(checkpoint_path, num_workers=2):
     """Evaluate a saved model on the official test set. Call only after training ends."""
+    set_numerics()
     in_dist_set = data.in_distribution_test_dataset()
     rotated_sets = {theta: data.rotated_test_dataset(theta) for theta in data.TEST_ANGLES}
     model, _ = load_checkpoint(checkpoint_path, DEVICE)

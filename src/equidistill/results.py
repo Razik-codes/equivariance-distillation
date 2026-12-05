@@ -47,6 +47,8 @@ def library_versions():
         "cuda": torch.version.cuda,
         "cudnn": torch.backends.cudnn.version() if cuda_available else None,
         "gpu": torch.cuda.get_device_name() if cuda_available else None,
+        "cudnn_conv_fp32_precision": torch.backends.cudnn.conv.fp32_precision,
+        "cuda_matmul_fp32_precision": torch.backends.cuda.matmul.fp32_precision,
     }
 
 

@@ -29,7 +29,15 @@ def test_git_state_has_commit_and_dirty_flag():
 
 def test_library_versions_are_recorded():
     versions = library_versions()
-    for key in ("python", "torch", "torchvision", "escnn", "cuda"):
+    for key in (
+        "python",
+        "torch",
+        "torchvision",
+        "escnn",
+        "cuda",
+        "cudnn_conv_fp32_precision",
+        "cuda_matmul_fp32_precision",
+    ):
         assert key in versions
     assert versions["python"] and versions["torch"] and versions["escnn"]
 
