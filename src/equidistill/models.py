@@ -6,13 +6,16 @@ from escnn import gspaces, nn as enn
 TEACHER_G_FIELDS = (16, 32, 64, 128)
 POOL_AFTER_BLOCKS = (2, 3)
 NUM_CLASSES = 10
+STUDENT_WIDTHS = (32, 64, 128, 256)
+TEACHER_N_WIDTHS = STUDENT_WIDTHS
+DROPOUT = 0.5
 
 
 def _block(in_type, n_fields):
     gspace = in_type.gspace
     out_type = enn.FieldType(gspace, n_fields * [gspace.regular_repr])
     return enn.SequentialModule(
-        enn.R2Conv(in_type, out_type, kernel_size=3, padding=1),
+        enn.R2Conv(in_type, out_type, kernel_size=3, padding=1, bias=False),
         enn.InnerBatchNorm(out_type),
         enn.ReLU(out_type),
     )
@@ -42,6 +45,44 @@ class TeacherG(torch.nn.Module):
     def forward(self, x):
         features = self.features(enn.GeometricTensor(x, self.input_type)).tensor
         return self.classifier(features.mean(dim=(2, 3)))
+
+
+def _conv_block(in_channels, out_channels):
+    return torch.nn.Sequential(
+        torch.nn.Conv2d(in_channels, out_channels, kernel_size=3, padding=1, bias=False),
+        torch.nn.BatchNorm2d(out_channels),
+        torch.nn.ReLU(),
+    )
+
+
+class StandardCNN(torch.nn.Module):
+    """Plain CNN shared by the student S and teacher N; only the widths differ."""
+
+    def __init__(self, widths):
+        super().__init__()
+        layers = []
+        in_channels = 1
+        for block_number, out_channels in enumerate(widths, start=1):
+            layers.append(_conv_block(in_channels, out_channels))
+            in_channels = out_channels
+            if block_number in POOL_AFTER_BLOCKS:
+                layers.append(torch.nn.MaxPool2d(kernel_size=2))
+
+        self.features = torch.nn.Sequential(*layers)
+        self.dropout = torch.nn.Dropout(DROPOUT)
+        self.classifier = torch.nn.Linear(widths[-1], NUM_CLASSES)
+
+    def forward(self, x):
+        features = self.features(x).mean(dim=(2, 3))
+        return self.classifier(self.dropout(features))
+
+
+def student():
+    return StandardCNN(STUDENT_WIDTHS)
+
+
+def teacher_n(widths=TEACHER_N_WIDTHS):
+    return StandardCNN(widths)
 
 
 def count_parameters(model):
