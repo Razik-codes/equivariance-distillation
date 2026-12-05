@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Datasets and model weights
+data/
+*.pt
+*.pth
+*.ckpt
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
