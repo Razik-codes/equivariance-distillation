@@ -22,7 +22,11 @@ def _block(in_type, n_fields):
 
 
 class TeacherG(torch.nn.Module):
-    """C8 G-CNN whose logits are invariant to 90-degree rotations of the input."""
+    """C8 G-CNN whose logits are invariant to 90-degree rotations of the input.
+
+    All TeacherG instances in a process must use the same device, because escnn shares
+    basis tensors between instances.
+    """
 
     def __init__(self):
         super().__init__()

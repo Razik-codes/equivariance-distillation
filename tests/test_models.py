@@ -3,6 +3,7 @@ import torch
 
 from equidistill.data import bilinear_rotate, load_mnist, normalise
 from equidistill.models import TeacherG, count_parameters
+from equidistill.train import DEVICE
 
 BATCH_SIZE = 8
 ROT90_TOLERANCE = 1e-4
@@ -33,13 +34,13 @@ def rotated_45_error(model, raw):
 @pytest.fixture(scope="module")
 def model():
     torch.manual_seed(0)
-    return TeacherG().eval()
+    return TeacherG().to(DEVICE).eval()
 
 
 @pytest.fixture(scope="module")
 def noise_raw():
     generator = torch.Generator().manual_seed(0)
-    return torch.rand(BATCH_SIZE, 1, 28, 28, generator=generator)
+    return torch.rand(BATCH_SIZE, 1, 28, 28, generator=generator).to(DEVICE)
 
 
 @pytest.fixture(scope="module")
@@ -50,7 +51,7 @@ def noise(noise_raw):
 @pytest.fixture(scope="module")
 def mnist_raw():
     images, _ = load_mnist(train=False)
-    return images[:BATCH_SIZE].unsqueeze(1).float() / 255.0
+    return (images[:BATCH_SIZE].unsqueeze(1).float() / 255.0).to(DEVICE)
 
 
 @torch.no_grad()

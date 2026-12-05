@@ -10,6 +10,9 @@ checkpoints/
 *.pth
 *.ckpt
 
+# Smoke runs are not evidence
+results/smoke/
+
 # Editors and OS
 .vscode/
 .idea/
