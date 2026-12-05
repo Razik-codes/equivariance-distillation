@@ -18,7 +18,7 @@ from torch.utils.data import DataLoader
 from equidistill import data
 from equidistill.train import DEVICE, load_checkpoint, peak_memory_mb
 
-EVAL_BATCH_SIZE = 1000
+EVAL_BATCH_SIZE = 250
 REFERENCE_ANGLE = 0.0
 EXCLUDED_CLASSES = (6, 9)
 

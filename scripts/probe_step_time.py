@@ -1,4 +1,5 @@
-"""Time per training step and peak GPU memory, deterministic on and off.
+"""Time per training step and peak GPU memory, deterministic on and off, then TF32 on and
+off for teacher G and KD G->S.
 
 Not a training run: a fixed batch of 128 training images, 5 warm-up steps, 20 timed steps.
 The KD teacher is an untrained TeacherG; step time does not depend on its weights.
@@ -24,6 +25,13 @@ RUNS = [
     ("teacher_g (CE)", "teacher_g", False),
     ("KD G->S", "student", True),
 ]
+TF32_RUNS = [run for run in RUNS if run[0] in ("teacher_g (CE)", "KD G->S")]
+
+
+def set_tf32(enabled):
+    precision = "tf32" if enabled else "ieee"
+    torch.backends.cudnn.conv.fp32_precision = precision
+    torch.backends.cuda.matmul.fp32_precision = precision
 
 
 def fixed_batch():
@@ -86,6 +94,14 @@ def main():
         for deterministic in (True, False):
             ms, peak = probe(model_name, with_teacher, deterministic, images, labels)
             print(f"{label:<16}{str(deterministic):>15}{ms:>10.1f}{peak:>10.1f}")
+
+    print(f"\n{'run':<16}{'TF32':>6}{'deterministic':>15}{'ms/step':>10}{'peak MB':>10}")
+    for label, model_name, with_teacher in TF32_RUNS:
+        for tf32 in (True, False):
+            set_tf32(tf32)
+            for deterministic in (True, False):
+                ms, peak = probe(model_name, with_teacher, deterministic, images, labels)
+                print(f"{label:<16}{str(tf32):>6}{str(deterministic):>15}{ms:>10.1f}{peak:>10.1f}")
 
 
 if __name__ == "__main__":
