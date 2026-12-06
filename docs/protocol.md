@@ -251,3 +251,8 @@ A follow-up with the full design is planned and would be a separate protocol.
 - 2026-12-06: protocol-v1 was tagged before the §9 smoke gate for A4, A5 and teacher
   calibration. The gate was run and passed after the tag and before any study run.
   No decision changed.
+- 2026-12-06, before any student result existed: clarification of §8 and §12.
+  Gap-closed fraction is reported only if the 95% t-interval of the per-seed
+  teacher − A0 difference excludes 0. Verdicts: "supported" if Holm-adjusted
+  p < 0.05 and the mean difference is positive; "contradicted" if Holm-adjusted
+  p < 0.05 and negative; otherwise "inconclusive".
