@@ -248,4 +248,6 @@ A follow-up with the full design is planned and would be a separate protocol.
 
 ## Deviations
 
-(empty until `protocol-v1` is tagged)
+- 2026-12-06: protocol-v1 was tagged before the §9 smoke gate for A4, A5 and teacher
+  calibration. The gate was run and passed after the tag and before any study run.
+  No decision changed.
