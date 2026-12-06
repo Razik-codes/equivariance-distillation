@@ -87,7 +87,11 @@ def load_mnist(train, root=DATA_ROOT):
 
 def fixed_angles(n, seed):
     generator = torch.Generator().manual_seed(seed)
-    low, high = ANGLE_RANGE
+    return uniform_angles(n, generator)
+
+
+def uniform_angles(n, generator, angle_range=ANGLE_RANGE):
+    low, high = angle_range
     return torch.empty(n).uniform_(low, high, generator=generator)
 
 
@@ -159,8 +163,12 @@ def train_dataset(angle_range=ANGLE_RANGE):
     return RotatedMNIST(images, labels, angle_range=angle_range)
 
 
+def val_images():
+    return _split_subset("val")
+
+
 def val_dataset():
-    images, labels = _split_subset("val")
+    images, labels = val_images()
     return RotatedMNIST(images, labels, fixed_angles(len(images), VAL_ANGLE_SEED))
 
 

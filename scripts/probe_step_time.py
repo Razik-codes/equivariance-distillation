@@ -13,7 +13,7 @@ from torch.utils.data import DataLoader
 from equidistill import train as train_module  # sets CUBLAS_WORKSPACE_CONFIG first
 from equidistill.data import train_dataset
 from equidistill.losses import distillation_loss
-from equidistill.models import TeacherG
+from equidistill.models import TeacherG, build
 
 BATCH_SIZE = 128
 WARMUP_STEPS = 5
@@ -57,7 +57,7 @@ def make_step(model, teacher, images, labels):
         else:
             with torch.no_grad():
                 teacher_logits = teacher(images)
-            loss = distillation_loss(logits, teacher_logits, labels, 4.0, 0.9)
+            loss = distillation_loss(logits, teacher_logits, labels, 4.0, 0.9, teacher_tau=1.0)
         loss.backward()
         optimiser.step()
 
@@ -79,7 +79,7 @@ def probe(model_name, with_teacher, deterministic, images, labels):
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
     train_module.set_determinism(deterministic)
-    model = train_module.MODEL_FACTORIES[model_name]().to(DEVICE).train()
+    model = build(model_name).to(DEVICE).train()
     teacher = frozen_teacher_g() if with_teacher else None
     ms_per_step = time_steps(make_step(model, teacher, images, labels))
     return ms_per_step, torch.cuda.max_memory_allocated() / 2**20

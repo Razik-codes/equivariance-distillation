@@ -6,6 +6,8 @@ from torch.utils.data import DataLoader, Dataset, Subset
 
 from equidistill import data
 from equidistill import train as train_module
+from equidistill.calibration import store_calibration
+from equidistill.models import build, count_parameters
 from equidistill.train import (
     TrainConfig,
     build_model,
@@ -78,15 +80,16 @@ def test_determinism_refuses_wrong_cublas_config(monkeypatch):
 def test_kd_teacher_stays_frozen_and_unchanged(tmp_path, small_sets, monkeypatch):
     teacher_config = small_config(tmp_path, model="teacher_n", epochs=1)
     teacher_path = train(teacher_config, *small_sets)["checkpoint_path"]
+    store_calibration(teacher_path, {"tau": 1.5})
     saved_state = torch.load(teacher_path, weights_only=True)["state_dict"]
 
     loaded_teachers = []
     original_load_frozen_teacher = train_module.load_frozen_teacher
 
     def capture_teacher(path, device=train_module.DEVICE):
-        teacher = original_load_frozen_teacher(path, device)
+        teacher, tau = original_load_frozen_teacher(path, device)
         loaded_teachers.append(teacher)
-        return teacher
+        return teacher, tau
 
     monkeypatch.setattr(train_module, "load_frozen_teacher", capture_teacher)
     kd_config = small_config(
@@ -98,8 +101,28 @@ def test_kd_teacher_stays_frozen_and_unchanged(tmp_path, small_sets, monkeypatch
     assert not teacher.training
     assert not any(p.requires_grad for p in teacher.parameters())
     for name, tensor in teacher.state_dict().items():
-        assert torch.equal(tensor, saved_state[name]), name
+        assert torch.equal(tensor.cpu(), saved_state[name].cpu()), name
     assert len(result["train_loss"]) == 1
+    assert result["teacher_tau"] == 1.5
+
+
+def test_kd_refuses_an_uncalibrated_teacher(tmp_path, small_sets):
+    teacher_config = small_config(tmp_path, model="teacher_n", epochs=1)
+    teacher_path = train(teacher_config, *small_sets)["checkpoint_path"]
+    kd_config = small_config(
+        tmp_path, epochs=1, teacher_checkpoint=teacher_path, temperature=4.0, alpha=0.9
+    )
+    with pytest.raises(ValueError, match="no calibration"):
+        train(kd_config, *small_sets)
+
+
+def test_teacher_n_width_survives_save_and_load(tmp_path, small_sets):
+    config = small_config(tmp_path, model="teacher_n", width=0.5, epochs=1)
+    path = train(config, *small_sets)["checkpoint_path"]
+    model, checkpoint = load_checkpoint(path)
+    assert checkpoint["width"] == 0.5
+    assert count_parameters(model) == count_parameters(build("teacher_n", 0.5))
+    assert "w0.5" in config.checkpoint_path.name
 
 
 def test_student_init_is_identical_across_arms():
@@ -134,6 +157,7 @@ def test_training_refuses_test_set_access(tmp_path, small_sets):
         dict(teacher_checkpoint="t.pt", temperature=4.0),
         dict(alpha=0.5),
         dict(num_workers=0),
+        dict(width=2.0),
     ],
 )
 def test_invalid_config_is_rejected(fields):

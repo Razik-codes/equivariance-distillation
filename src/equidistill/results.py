@@ -11,15 +11,16 @@ import torch
 import torchvision
 
 from equidistill.data import REPO_ROOT
-from equidistill.models import count_parameters
-from equidistill.train import MODEL_FACTORIES
+from equidistill.models import build, count_parameters
 
+RAW_RESULTS_DIR = REPO_ROOT / "results" / "raw"
 TRAINING_KEYS = (
     "train_loss",
     "val_accuracy",
     "epoch_seconds",
     "best_epoch",
     "best_val_accuracy",
+    "teacher_tau",
     "peak_memory_mb",
     "checkpoint_path",
 )
@@ -32,9 +33,16 @@ def _git(*args):
     return completed.stdout.strip()
 
 
+def uncommitted_changes():
+    """``git status --porcelain`` output, ignoring results/raw/, which the study itself
+    writes while it runs."""
+    raw_dir = RAW_RESULTS_DIR.relative_to(REPO_ROOT).as_posix()
+    return _git("status", "--porcelain", "--", ".", f":(exclude){raw_dir}")
+
+
 def git_state():
-    """Commit hash, and whether tracked changes or untracked files differ from it."""
-    return {"commit": _git("rev-parse", "HEAD"), "dirty": bool(_git("status", "--porcelain"))}
+    """Commit hash, and whether anything outside results/raw/ differs from it."""
+    return {"commit": _git("rev-parse", "HEAD"), "dirty": bool(uncommitted_changes())}
 
 
 def library_versions():
@@ -59,7 +67,7 @@ def run_record(arm, config, train_result, eval_result, wall_seconds):
         "config": asdict(config),
         "git": git_state(),
         "versions": library_versions(),
-        "parameter_count": count_parameters(MODEL_FACTORIES[config.model]()),
+        "parameter_count": count_parameters(build(config.model, config.width)),
         "training": {key: train_result[key] for key in TRAINING_KEYS},
         "evaluation": eval_result,
         "wall_seconds": wall_seconds,
@@ -70,3 +78,7 @@ def write_run_result(record, path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(record, indent=2))
+
+
+def read_run_result(path):
+    return json.loads(Path(path).read_text())

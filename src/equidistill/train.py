@@ -15,7 +15,7 @@ from torch.utils.data import DataLoader
 
 from equidistill import data
 from equidistill.losses import distillation_loss
-from equidistill.models import TeacherG, student, teacher_n
+from equidistill.models import MODEL_NAMES, build
 
 _CUDA_INITIALISED_BEFORE_CUBLAS_CONFIG = (
     torch.cuda.is_initialized() and "CUBLAS_WORKSPACE_CONFIG" not in os.environ
@@ -25,7 +25,8 @@ os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
 DETERMINISTIC_CUBLAS_CONFIGS = (":4096:8", ":16:8")
 FP32_PRECISION = "ieee"
 CHECKPOINT_DIR = data.REPO_ROOT / "checkpoints"
-MODEL_FACTORIES = {"student": student, "teacher_g": TeacherG, "teacher_n": teacher_n}
+KD_TEMPERATURE = 4.0
+KD_ALPHA = 0.9
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
@@ -33,9 +34,10 @@ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 class TrainConfig:
     model: str
     seed: int
+    width: float = 1.0
     lr: float = 0.05
     clip: float | None = None
-    epochs: int = 30
+    epochs: int = 15
     batch_size: int = 128
     momentum: float = 0.9
     weight_decay: float = 5e-4
@@ -49,8 +51,10 @@ class TrainConfig:
     run_name: str | None = None
 
     def __post_init__(self):
-        if self.model not in MODEL_FACTORIES:
-            raise ValueError(f"unknown model {self.model!r}; choose from {list(MODEL_FACTORIES)}")
+        if self.model not in MODEL_NAMES:
+            raise ValueError(f"unknown model {self.model!r}; choose from {list(MODEL_NAMES)}")
+        if self.width != 1.0 and self.model != "teacher_n":
+            raise ValueError("only teacher_n has a width")
         kd_fields = (self.teacher_checkpoint, self.temperature, self.alpha)
         if any(f is not None for f in kd_fields) and any(f is None for f in kd_fields):
             raise ValueError("KD needs teacher_checkpoint, temperature and alpha together")
@@ -70,7 +74,10 @@ class TrainConfig:
 
 
 def default_run_name(config):
-    parts = [config.model, f"seed{config.seed}", f"lr{config.lr}", f"clip{config.clip}"]
+    parts = [config.model]
+    if config.model == "teacher_n":
+        parts.append(f"w{config.width:g}")
+    parts += [f"seed{config.seed}", f"lr{config.lr}", f"clip{config.clip}"]
     if config.train_angle_range != data.ANGLE_RANGE:
         parts.append(f"angles{config.train_angle_range[1]:g}")
     if config.is_kd:
@@ -108,7 +115,7 @@ def set_numerics():
 
 def build_model(config):
     torch.manual_seed(config.seed)
-    return MODEL_FACTORIES[config.model]()
+    return build(config.model, config.width)
 
 
 def save_checkpoint(path, model, config, epoch, val_accuracy):
@@ -116,6 +123,7 @@ def save_checkpoint(path, model, config, epoch, val_accuracy):
     torch.save(
         {
             "model": config.model,
+            "width": config.width,
             "state_dict": model.state_dict(),
             "config": asdict(config),
             "epoch": epoch,
@@ -127,26 +135,32 @@ def save_checkpoint(path, model, config, epoch, val_accuracy):
 
 def load_checkpoint(path, device=DEVICE):
     checkpoint = torch.load(path, map_location=device, weights_only=True)
-    model = MODEL_FACTORIES[checkpoint["model"]]()
+    model = build(checkpoint["model"], checkpoint["width"])
     model.load_state_dict(checkpoint["state_dict"])
     return model.to(device), checkpoint
 
 
 def load_frozen_teacher(path, device=DEVICE):
-    teacher, _ = load_checkpoint(path, device)
+    """The teacher in eval mode without gradients, and its calibration temperature tau."""
+    teacher, checkpoint = load_checkpoint(path, device)
+    if "calibration" not in checkpoint:
+        raise ValueError(f"{path} has no calibration; run calibration.calibrate_teacher first")
     teacher.eval()
     teacher.requires_grad_(False)
-    return teacher
+    return teacher, checkpoint["calibration"]["tau"]
 
 
-def make_loss_fn(config, teacher):
+def make_loss_fn(config, teacher, teacher_tau):
     if teacher is None:
         return lambda logits, images, labels: F.cross_entropy(logits, labels)
 
     def kd_loss(logits, images, labels):
         with torch.no_grad():
             teacher_logits = teacher(images)
-        return distillation_loss(logits, teacher_logits, labels, config.temperature, config.alpha)
+        return distillation_loss(
+            logits, teacher_logits, labels, config.temperature, config.alpha,
+            teacher_tau=teacher_tau,
+        )
 
     return kd_loss
 
@@ -199,8 +213,10 @@ def train(config, train_set=None, val_set=None):
         set_numerics()
 
         model = build_model(config).to(DEVICE)
-        teacher = load_frozen_teacher(config.teacher_checkpoint) if config.is_kd else None
-        loss_fn = make_loss_fn(config, teacher)
+        teacher, teacher_tau = (
+            load_frozen_teacher(config.teacher_checkpoint) if config.is_kd else (None, None)
+        )
+        loss_fn = make_loss_fn(config, teacher, teacher_tau)
 
         if train_set is None:
             train_set = data.train_dataset(config.train_angle_range)
@@ -242,6 +258,7 @@ def train(config, train_set=None, val_set=None):
             **history,
             "best_epoch": best_epoch,
             "best_val_accuracy": best_val_accuracy,
+            "teacher_tau": teacher_tau,
             "checkpoint_path": str(config.checkpoint_path),
             "peak_memory_mb": peak_memory_mb(),
             "final_state_dict": {k: v.detach().cpu() for k, v in model.state_dict().items()},

@@ -7,7 +7,6 @@ TEACHER_G_FIELDS = (16, 32, 64, 128)
 POOL_AFTER_BLOCKS = (2, 3)
 NUM_CLASSES = 10
 STUDENT_WIDTHS = (32, 64, 128, 256)
-TEACHER_N_WIDTHS = STUDENT_WIDTHS
 DROPOUT = 0.5
 
 
@@ -85,8 +84,24 @@ def student():
     return StandardCNN(STUDENT_WIDTHS)
 
 
-def teacher_n(widths=TEACHER_N_WIDTHS):
-    return StandardCNN(widths)
+def teacher_n(width=1.0):
+    """Student architecture with every channel count multiplied by ``width``."""
+    return StandardCNN(tuple(round(width * channels) for channels in STUDENT_WIDTHS))
+
+
+MODEL_NAMES = ("student", "teacher_g", "teacher_n")
+
+
+def build(name, width=1.0):
+    if name == "teacher_n":
+        return teacher_n(width)
+    if width != 1.0:
+        raise ValueError(f"only teacher_n has a width; got width={width} for {name!r}")
+    if name == "student":
+        return student()
+    if name == "teacher_g":
+        return TeacherG()
+    raise ValueError(f"unknown model {name!r}; choose from {list(MODEL_NAMES)}")
 
 
 def count_parameters(model):

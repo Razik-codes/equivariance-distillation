@@ -116,15 +116,17 @@ def collect_rotated_logits(model, rotated_sets, num_workers):
     return logits_by_angle, labels
 
 
-def evaluate_model(model, in_dist_set, rotated_sets, num_workers=2):
+def evaluate_model(model, in_dist_set, rotated_sets, num_workers=2, tau=1.0):
     """Metrics of ``model`` on ``in_dist_set`` and on ``rotated_sets`` ({angle: dataset},
-    same images in the same order at every angle)."""
+    same images in the same order at every angle), computed from logits / ``tau``."""
     if DEVICE.type == "cuda":
         torch.cuda.reset_peak_memory_stats()
     start = time.perf_counter()
 
     in_dist_logits, in_dist_labels = collect_logits(model, in_dist_set, num_workers=num_workers)
     logits_by_angle, labels = collect_rotated_logits(model, rotated_sets, num_workers)
+    in_dist_logits = in_dist_logits / tau
+    logits_by_angle = {angle: logits / tau for angle, logits in logits_by_angle.items()}
 
     in_dist_correct = in_dist_logits.argmax(dim=1) == in_dist_labels
     in_dist_subsets = class_subsets(in_dist_labels)
@@ -136,16 +138,17 @@ def evaluate_model(model, in_dist_set, rotated_sets, num_workers=2):
         for name, keep in class_subsets(labels).items()
     }
     return {
+        "tau": tau,
         "metrics": metrics,
         "eval_seconds": time.perf_counter() - start,
         "eval_peak_memory_mb": peak_memory_mb(),
     }
 
 
-def evaluate_checkpoint(checkpoint_path, num_workers=2):
+def evaluate_checkpoint(checkpoint_path, num_workers=2, tau=1.0):
     """Evaluate a saved model on the official test set. Call only after training ends."""
     set_numerics()
     in_dist_set = data.in_distribution_test_dataset()
     rotated_sets = {theta: data.rotated_test_dataset(theta) for theta in data.TEST_ANGLES}
     model, _ = load_checkpoint(checkpoint_path, DEVICE)
-    return evaluate_model(model, in_dist_set, rotated_sets, num_workers)
+    return evaluate_model(model, in_dist_set, rotated_sets, num_workers, tau)

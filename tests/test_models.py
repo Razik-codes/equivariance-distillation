@@ -2,7 +2,7 @@ import pytest
 import torch
 
 from equidistill.data import bilinear_rotate, load_mnist, normalise
-from equidistill.models import TeacherG, count_parameters
+from equidistill.models import TeacherG, build, count_parameters
 from equidistill.train import DEVICE
 
 BATCH_SIZE = 8
@@ -95,3 +95,26 @@ def test_report_45_degree_and_mirror_errors(model, noise_raw, mnist_raw):
             f"{max_logit_error(model, x, mirror(x)):>14.3e}"
             f"{logit_scale(model, x):>14.3e}"
         )
+
+
+def conv_widths(model):
+    return tuple(m.out_channels for m in model.modules() if isinstance(m, torch.nn.Conv2d))
+
+
+@pytest.mark.parametrize(
+    "width, expected",
+    [(0.5, (16, 32, 64, 128)), (1.0, (32, 64, 128, 256)), (2.0, (64, 128, 256, 512))],
+)
+def test_teacher_n_scales_every_student_width(width, expected):
+    model = build("teacher_n", width)
+    assert conv_widths(model) == expected
+    assert model.classifier.in_features == expected[-1]
+
+
+def test_teacher_n_at_width_one_is_the_student_architecture():
+    assert count_parameters(build("teacher_n", 1.0)) == count_parameters(build("student"))
+
+
+def test_only_teacher_n_takes_a_width():
+    with pytest.raises(ValueError):
+        build("student", 2.0)
