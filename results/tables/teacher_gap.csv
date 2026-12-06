@@ -1,0 +1,2 @@
+teacher_g_mean_val_accuracy,teacher_n_width,teacher_n_mean_val_accuracy,gap_points,limit_points,status
+0.9858,0.5,0.9890666666666666,-0.326666666666664,0.3,exceeds limit (limitation)

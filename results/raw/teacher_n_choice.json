@@ -1,0 +1,23 @@
+{
+  "rule": "width whose best validation accuracy (seed 0) is closest to teacher G's (seed 0); ties go to the smaller width",
+  "seed": 0,
+  "teacher_g_best_val_accuracy": 0.9863333333333333,
+  "candidates": [
+    {
+      "width": 0.5,
+      "best_val_accuracy": 0.9885,
+      "abs_difference": 0.002166666666666761
+    },
+    {
+      "width": 1.0,
+      "best_val_accuracy": 0.9895,
+      "abs_difference": 0.003166666666666762
+    },
+    {
+      "width": 2.0,
+      "best_val_accuracy": 0.9911666666666666,
+      "abs_difference": 0.004833333333333356
+    }
+  ],
+  "chosen_width": 0.5
+}

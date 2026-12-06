@@ -1,0 +1,225 @@
+model,subset,metric,parameters,mean,sd,n,note
+A0,all_classes,in_dist_accuracy,390890,0.99136,0.0005176871642217944,5,
+A0,all_classes,rotated_accuracy.mean,390890,0.579805,0.005626205426395307,5,
+A0,all_classes,rotated_accuracy.at_0,390890,0.99326,0.0006730527468185735,5,
+A0,all_classes,rotated_accuracy.exact,390890,0.3167,0.009788797451962917,5,
+A0,all_classes,rotated_accuracy.other,390890,0.598598,0.005375084417941789,5,
+A0,all_classes,consistency.mean,390890,0.5622939130434783,0.0058836084821533375,5,
+A0,all_classes,consistency.exact,390890,0.3168066666666667,0.009807859660043638,5,
+A0,all_classes,consistency.other,390890,0.599117,0.0054211813749403415,5,
+A0,all_classes,invariance_kl.mean,390890,2.4750206223609057,0.03111238925043226,5,
+A0,all_classes,invariance_kl.exact,390890,3.6881549861562513,0.06562097034583507,5,
+A0,all_classes,invariance_kl.other,390890,2.293050467791604,0.02732846279333348,5,
+A0,all_classes,consistency_on_correct.mean,390890,,,0,pending: computed after the study from saved checkpoints
+A0,all_classes,consistency_on_correct.exact,390890,,,0,pending: computed after the study from saved checkpoints
+A0,all_classes,consistency_on_correct.other,390890,,,0,pending: computed after the study from saved checkpoints
+A0,without_6_9,in_dist_accuracy,390890,0.9917589941491348,0.00045228189031706987,5,
+A0,without_6_9,rotated_accuracy.mean,390890,0.6247064193535001,0.008208982919890554,5,
+A0,without_6_9,rotated_accuracy.at_0,390890,0.9937258807419396,0.0003586421085743322,5,
+A0,without_6_9,rotated_accuracy.exact,390890,0.37125191916677036,0.013160596561460581,5,
+A0,without_6_9,rotated_accuracy.other,390890,0.6442736213120877,0.007962948850538824,5,
+A0,without_6_9,consistency.mean,390890,0.6088753457206415,0.008495588775534498,5,
+A0,without_6_9,consistency.exact,390890,0.3711772272708411,0.013083590317722302,5,
+A0,without_6_9,consistency.other,390890,0.6445300634881115,0.007912067130739877,5,
+A0,without_6_9,invariance_kl.mean,390890,1.9897336041328995,0.03253490786628294,5,
+A0,without_6_9,invariance_kl.exact,390890,3.107278225466696,0.050944351826480445,5,
+A0,without_6_9,invariance_kl.other,390890,1.82210191093283,0.030117825645725415,5,
+A0,without_6_9,consistency_on_correct.mean,390890,,,0,pending: computed after the study from saved checkpoints
+A0,without_6_9,consistency_on_correct.exact,390890,,,0,pending: computed after the study from saved checkpoints
+A0,without_6_9,consistency_on_correct.other,390890,,,0,pending: computed after the study from saved checkpoints
+A1,all_classes,in_dist_accuracy,390890,0.96918,0.000449444101084887,5,
+A1,all_classes,rotated_accuracy.mean,390890,0.9667625000000001,0.00272439468302389,5,
+A1,all_classes,rotated_accuracy.at_0,390890,0.9669399999999999,0.0016801785619391589,5,
+A1,all_classes,rotated_accuracy.exact,390890,0.9654,0.00476742418223232,5,
+A1,all_classes,rotated_accuracy.other,390890,0.966958,0.002510467088013702,5,
+A1,all_classes,consistency.mean,390890,0.9764460869565218,0.003491621892538432,5,
+A1,all_classes,consistency.exact,390890,0.9794799999999999,0.003929772399403172,5,
+A1,all_classes,consistency.other,390890,0.9759909999999999,0.0034336012435925134,5,
+A1,all_classes,invariance_kl.mean,390890,0.03581034886201577,0.0051833978409860995,5,
+A1,all_classes,invariance_kl.exact,390890,0.023761636337051074,0.0054178280406226255,5,
+A1,all_classes,invariance_kl.other,390890,0.03761765574076047,0.005175270774101993,5,
+A1,all_classes,consistency_on_correct.mean,390890,,,0,pending: computed after the study from saved checkpoints
+A1,all_classes,consistency_on_correct.exact,390890,,,0,pending: computed after the study from saved checkpoints
+A1,all_classes,consistency_on_correct.other,390890,,,0,pending: computed after the study from saved checkpoints
+A1,without_6_9,in_dist_accuracy,390890,0.9776422258184987,0.0008696252556491237,5,
+A1,without_6_9,rotated_accuracy.mean,390890,0.976568529814515,0.0016740336635991423,5,
+A1,without_6_9,rotated_accuracy.at_0,390890,0.9753516743433337,0.002218166274269327,5,
+A1,without_6_9,rotated_accuracy.exact,390890,0.9753599734428816,0.0028191602629546067,5,
+A1,without_6_9,rotated_accuracy.other,390890,0.9768106560438191,0.0014820076497705423,5,
+A1,without_6_9,consistency.mean,390890,0.982110749679312,0.002392303815420924,5,
+A1,without_6_9,consistency.exact,390890,0.9846715631353998,0.0022914007726480257,5,
+A1,without_6_9,consistency.other,390890,0.9817266276608988,0.0024109333240303326,5,
+A1,without_6_9,invariance_kl.mean,390890,0.030284847347512196,0.0035133949873420904,5,
+A1,without_6_9,invariance_kl.exact,390890,0.01955357607001132,0.002763704443333962,5,
+A1,without_6_9,invariance_kl.other,390890,0.031894538039137325,0.0036579776439902493,5,
+A1,without_6_9,consistency_on_correct.mean,390890,,,0,pending: computed after the study from saved checkpoints
+A1,without_6_9,consistency_on_correct.exact,390890,,,0,pending: computed after the study from saved checkpoints
+A1,without_6_9,consistency_on_correct.other,390890,,,0,pending: computed after the study from saved checkpoints
+A2,all_classes,in_dist_accuracy,390890,0.9913399999999999,0.0004037325847637389,5,
+A2,all_classes,rotated_accuracy.mean,390890,0.811685,0.003977146738624988,5,
+A2,all_classes,rotated_accuracy.at_0,390890,0.99154,0.00040373258476373615,5,
+A2,all_classes,rotated_accuracy.exact,390890,0.7483666666666666,0.00864632227533121,5,
+A2,all_classes,rotated_accuracy.other,390890,0.81219,0.0038105330991870423,5,
+A2,all_classes,consistency.mean,390890,0.8065373913043479,0.004151331123208357,5,
+A2,all_classes,consistency.exact,390890,0.7511133333333333,0.008604314163384714,5,
+A2,all_classes,consistency.other,390890,0.814851,0.0038304869142185695,5,
+A2,all_classes,invariance_kl.mean,390890,0.4918300515205085,0.012159019297162923,5,
+A2,all_classes,invariance_kl.exact,390890,0.6290190468592407,0.019232841937736885,5,
+A2,all_classes,invariance_kl.other,390890,0.47125170221969864,0.011956510713213114,5,
+A2,all_classes,consistency_on_correct.mean,390890,,,0,pending: computed after the study from saved checkpoints
+A2,all_classes,consistency_on_correct.exact,390890,,,0,pending: computed after the study from saved checkpoints
+A2,all_classes,consistency_on_correct.other,390890,,,0,pending: computed after the study from saved checkpoints
+A2,without_6_9,in_dist_accuracy,390890,0.9921573509274243,0.000291946704831527,5,
+A2,without_6_9,rotated_accuracy.mean,390890,0.8602877712768165,0.0022361192552712112,5,
+A2,without_6_9,rotated_accuracy.at_0,390890,0.9924312212124985,0.0004436332548538754,5,
+A2,without_6_9,rotated_accuracy.exact,390890,0.7997925225113075,0.009183798333758984,5,
+A2,without_6_9,rotated_accuracy.other,390890,0.8627548860948586,0.0025496242450561654,5,
+A2,without_6_9,consistency.mean,390890,0.8565861473595332,0.0022122318239384117,5,
+A2,without_6_9,consistency.exact,390890,0.80187559649778,0.008965937487237547,5,
+A2,without_6_9,consistency.other,390890,0.8647927299887963,0.002472889016046192,5,
+A2,without_6_9,invariance_kl.mean,390890,0.3751955943991098,0.00885386475979534,5,
+A2,without_6_9,invariance_kl.exact,390890,0.5236456223696301,0.01879016944546001,5,
+A2,without_6_9,invariance_kl.other,390890,0.3529280902035318,0.01039108517304088,5,
+A2,without_6_9,consistency_on_correct.mean,390890,,,0,pending: computed after the study from saved checkpoints
+A2,without_6_9,consistency_on_correct.exact,390890,,,0,pending: computed after the study from saved checkpoints
+A2,without_6_9,consistency_on_correct.other,390890,,,0,pending: computed after the study from saved checkpoints
+A3,all_classes,in_dist_accuracy,390890,0.98956,0.0002966479394838425,5,
+A3,all_classes,rotated_accuracy.mean,390890,0.5684224999999999,0.004562514840158481,5,
+A3,all_classes,rotated_accuracy.at_0,390890,0.9917999999999999,0.0006041522986797034,5,
+A3,all_classes,rotated_accuracy.exact,390890,0.3057,0.008679893752549945,5,
+A3,all_classes,rotated_accuracy.other,390890,0.586662,0.004350220684057286,5,
+A3,all_classes,consistency.mean,390890,0.5505591304347826,0.004756488554053227,5,
+A3,all_classes,consistency.exact,390890,0.3058666666666666,0.008545239090342127,5,
+A3,all_classes,consistency.other,390890,0.587263,0.004330960632469417,5,
+A3,all_classes,invariance_kl.mean,390890,3.1775077506732683,0.07588021905411255,5,
+A3,all_classes,invariance_kl.exact,390890,4.707859386520478,0.15878982257111132,5,
+A3,all_classes,invariance_kl.other,390890,2.9479550052961865,0.06552543786592303,5,
+A3,all_classes,consistency_on_correct.mean,390890,,,0,pending: computed after the study from saved checkpoints
+A3,all_classes,consistency_on_correct.exact,390890,,,0,pending: computed after the study from saved checkpoints
+A3,all_classes,consistency_on_correct.other,390890,,,0,pending: computed after the study from saved checkpoints
+A3,without_6_9,in_dist_accuracy,390890,0.9903647454251214,0.0004365910100025114,5,
+A3,without_6_9,rotated_accuracy.mean,390890,0.6140680111207935,0.006565937903798586,5,
+A3,without_6_9,rotated_accuracy.at_0,390890,0.9925557077057139,0.0008229301073590723,5,
+A3,without_6_9,rotated_accuracy.exact,390890,0.36320179260550234,0.013167104030447204,5,
+A3,without_6_9,rotated_accuracy.other,390890,0.632773559068841,0.006116691379886331,5,
+A3,without_6_9,consistency.mean,390890,0.5978025427719353,0.006910036040249938,5,
+A3,without_6_9,consistency.exact,390890,0.36313539980912074,0.013064243121416899,5,
+A3,without_6_9,consistency.other,390890,0.6330026142163575,0.006175647454541601,5,
+A3,without_6_9,invariance_kl.mean,390890,2.543256518111206,0.06162017839150688,5,
+A3,without_6_9,invariance_kl.exact,390890,3.923496246173387,0.1662575097843381,5,
+A3,without_6_9,invariance_kl.other,390890,2.3362205589018785,0.04951949269178777,5,
+A3,without_6_9,consistency_on_correct.mean,390890,,,0,pending: computed after the study from saved checkpoints
+A3,without_6_9,consistency_on_correct.exact,390890,,,0,pending: computed after the study from saved checkpoints
+A3,without_6_9,consistency_on_correct.other,390890,,,0,pending: computed after the study from saved checkpoints
+A4,all_classes,in_dist_accuracy,390890,0.97486,0.001553383404057089,5,
+A4,all_classes,rotated_accuracy.mean,390890,0.9726874999999999,0.0006537883725726122,5,
+A4,all_classes,rotated_accuracy.at_0,390890,0.9743600000000001,0.001045466403094815,5,
+A4,all_classes,rotated_accuracy.exact,390890,0.9741066666666667,0.001239040847681093,5,
+A4,all_classes,rotated_accuracy.other,390890,0.972391,0.0006801690966223226,5,
+A4,all_classes,consistency.mean,390890,0.9826408695652173,0.000846345418317951,5,
+A4,all_classes,consistency.exact,390890,0.9872799999999999,0.000987870886750357,5,
+A4,all_classes,consistency.other,390890,0.981945,0.000828062497641303,5,
+A4,all_classes,invariance_kl.mean,390890,0.02665046126223064,0.001842059078144776,5,
+A4,all_classes,invariance_kl.exact,390890,0.014410493738319163,0.0020505951550581483,5,
+A4,all_classes,invariance_kl.other,390890,0.02848645639081736,0.0018339180914928085,5,
+A4,all_classes,consistency_on_correct.mean,390890,,,0,pending: computed after the study from saved checkpoints
+A4,all_classes,consistency_on_correct.exact,390890,,,0,pending: computed after the study from saved checkpoints
+A4,all_classes,consistency_on_correct.other,390890,,,0,pending: computed after the study from saved checkpoints
+A4,without_6_9,in_dist_accuracy,390890,0.9820490476783268,0.0005383231248708842,5,
+A4,without_6_9,rotated_accuracy.mean,390890,0.9805686957965062,0.0005949894058820524,5,
+A4,without_6_9,rotated_accuracy.at_0,390890,0.981053155732603,0.00040720595627527604,5,
+A4,without_6_9,rotated_accuracy.exact,390890,0.9814349143117973,0.0006790570534653678,5,
+A4,without_6_9,rotated_accuracy.other,390890,0.9804145400224076,0.0006317858167773213,5,
+A4,without_6_9,consistency.mean,390890,0.986716749928285,0.000787148676666137,5,
+A4,without_6_9,consistency.exact,390890,0.9899995850450226,0.0006999098632073363,5,
+A4,without_6_9,consistency.other,390890,0.9862243246607744,0.0008063011403392611,5,
+A4,without_6_9,invariance_kl.mean,390890,0.021183225582532834,0.0019153728275247573,5,
+A4,without_6_9,invariance_kl.exact,390890,0.011354774275383539,0.0014966477278217049,5,
+A4,without_6_9,invariance_kl.other,390890,0.02265749327860523,0.0019938614833170496,5,
+A4,without_6_9,consistency_on_correct.mean,390890,,,0,pending: computed after the study from saved checkpoints
+A4,without_6_9,consistency_on_correct.exact,390890,,,0,pending: computed after the study from saved checkpoints
+A4,without_6_9,consistency_on_correct.other,390890,,,0,pending: computed after the study from saved checkpoints
+A5,all_classes,in_dist_accuracy,390890,0.98932,0.0004549725266430954,5,
+A5,all_classes,rotated_accuracy.mean,390890,0.591995,0.0064227429293185175,5,
+A5,all_classes,rotated_accuracy.at_0,390890,0.99088,0.00048682645778549716,5,
+A5,all_classes,rotated_accuracy.exact,390890,0.3387,0.01065194296308841,5,
+A5,all_classes,rotated_accuracy.other,390890,0.6100450000000001,0.006178187436457388,5,
+A5,all_classes,consistency.mean,390890,0.5754791304347826,0.006719873890481098,5,
+A5,all_classes,consistency.exact,390890,0.33924666666666664,0.010859905872315641,5,
+A5,all_classes,consistency.other,390890,0.610914,0.0061563903791101654,5,
+A5,all_classes,invariance_kl.mean,390890,2.542875177531459,0.09051753374947696,5,
+A5,all_classes,invariance_kl.exact,390890,3.7380007903086123,0.16621111364111552,5,
+A5,all_classes,invariance_kl.other,390890,2.363606335614886,0.07947129046643894,5,
+A5,all_classes,consistency_on_correct.mean,390890,,,0,pending: computed after the study from saved checkpoints
+A5,all_classes,consistency_on_correct.exact,390890,,,0,pending: computed after the study from saved checkpoints
+A5,all_classes,consistency_on_correct.other,390890,,,0,pending: computed after the study from saved checkpoints
+A5,without_6_9,in_dist_accuracy,390890,0.9900908751400473,0.0003897043655545439,5,
+A5,without_6_9,rotated_accuracy.mean,390890,0.6398315282791817,0.008086813237012425,5,
+A5,without_6_9,rotated_accuracy.at_0,390890,0.9915100211627038,0.00033403231333247027,5,
+A5,without_6_9,rotated_accuracy.exact,390890,0.3991700900452301,0.01348219309578407,5,
+A5,without_6_9,rotated_accuracy.other,390890,0.6583468193700983,0.007809760384337602,5,
+A5,without_6_9,consistency.mean,390890,0.6249871454164614,0.008442075888689405,5,
+A5,without_6_9,consistency.exact,390890,0.39953525042532884,0.01364412097558438,5,
+A5,without_6_9,consistency.other,390890,0.6588049296651313,0.007778637418847753,5,
+A5,without_6_9,invariance_kl.mean,390890,2.0144725513513517,0.0806418275700341,5,
+A5,without_6_9,invariance_kl.exact,390890,3.0874064732049815,0.14185572840955196,5,
+A5,without_6_9,invariance_kl.other,390890,1.8535324630733072,0.07256940820615979,5,
+A5,without_6_9,consistency_on_correct.mean,390890,,,0,pending: computed after the study from saved checkpoints
+A5,without_6_9,consistency_on_correct.exact,390890,,,0,pending: computed after the study from saved checkpoints
+A5,without_6_9,consistency_on_correct.other,390890,,,0,pending: computed after the study from saved checkpoints
+teacher_g,all_classes,in_dist_accuracy,517962,0.98756,0.0003577708763999704,5,
+teacher_g,all_classes,rotated_accuracy.mean,517962,0.9859633333333333,0.0005946988033169302,5,
+teacher_g,all_classes,rotated_accuracy.at_0,517962,0.9874599999999999,0.0006188699378706213,5,
+teacher_g,all_classes,rotated_accuracy.exact,517962,0.9874600000000001,0.0006188699378706788,5,
+teacher_g,all_classes,rotated_accuracy.other,517962,0.9856640000000001,0.0006085063680850404,5,
+teacher_g,all_classes,consistency.mean,517962,0.9917391304347826,0.0008157244799692486,5,
+teacher_g,all_classes,consistency.exact,517962,1.0,0.0,5,
+teacher_g,all_classes,consistency.other,517962,0.9904999999999999,0.0009380831519646181,5,
+teacher_g,all_classes,invariance_kl.mean,517962,0.011284154308993651,0.0005318385618749621,5,
+teacher_g,all_classes,invariance_kl.exact,517962,4.115328426707997e-14,3.3921545828461684e-15,5,
+teacher_g,all_classes,invariance_kl.other,517962,0.012976777455336524,0.0006116143461562876,5,
+teacher_g,all_classes,consistency_on_correct.mean,517962,,,0,pending: computed after the study from saved checkpoints
+teacher_g,all_classes,consistency_on_correct.exact,517962,,,0,pending: computed after the study from saved checkpoints
+teacher_g,all_classes,consistency_on_correct.other,517962,,,0,pending: computed after the study from saved checkpoints
+teacher_g,without_6_9,in_dist_accuracy,517962,0.9910120751898418,0.0002972074290131504,5,
+teacher_g,without_6_9,rotated_accuracy.mean,517962,0.9898460517033902,0.0005667972095453726,5,
+teacher_g,without_6_9,rotated_accuracy.at_0,517962,0.9906884103074816,0.0006953437093872287,5,
+teacher_g,without_6_9,rotated_accuracy.exact,517962,0.9906884103074816,0.0006953437093872625,5,
+teacher_g,without_6_9,rotated_accuracy.other,517962,0.9896775799825719,0.0005445056858764261,5,
+teacher_g,without_6_9,consistency.mean,517962,0.9939034093061773,0.0007217221687985123,5,
+teacher_g,without_6_9,consistency.exact,517962,1.0,0.0,5,
+teacher_g,without_6_9,consistency.other,517962,0.9929889207021038,0.0008299804941182985,5,
+teacher_g,without_6_9,invariance_kl.mean,517962,0.009387821436387339,0.0006225507541242133,5,
+teacher_g,without_6_9,invariance_kl.exact,517962,3.054404191435762e-14,2.0032247407347914e-15,5,
+teacher_g,without_6_9,invariance_kl.other,517962,0.010795994651840859,0.0007159333672428938,5,
+teacher_g,without_6_9,consistency_on_correct.mean,517962,,,0,pending: computed after the study from saved checkpoints
+teacher_g,without_6_9,consistency_on_correct.exact,517962,,,0,pending: computed after the study from saved checkpoints
+teacher_g,without_6_9,consistency_on_correct.other,517962,,,0,pending: computed after the study from saved checkpoints
+teacher_n,all_classes,in_dist_accuracy,98682,0.9898199999999999,0.00032710854467592215,5,
+teacher_n,all_classes,rotated_accuracy.mean,98682,0.5737716666666667,0.005721947269553938,5,
+teacher_n,all_classes,rotated_accuracy.at_0,98682,0.9917199999999999,0.0005540758070877888,5,
+teacher_n,all_classes,rotated_accuracy.exact,98682,0.31070666666666663,0.009621515242182766,5,
+teacher_n,all_classes,rotated_accuracy.other,98682,0.5923339999999999,0.005826149457403267,5,
+teacher_n,all_classes,consistency.mean,98682,0.5561591304347826,0.005838370891711749,5,
+teacher_n,all_classes,consistency.exact,98682,0.31098,0.009422508512422085,5,
+teacher_n,all_classes,consistency.other,98682,0.592936,0.005719619086967225,5,
+teacher_n,all_classes,invariance_kl.mean,98682,2.585517238909346,0.028429653320354853,5,
+teacher_n,all_classes,invariance_kl.exact,98682,3.840988670264013,0.07753237180644097,5,
+teacher_n,all_classes,invariance_kl.other,98682,2.397196524206146,0.02544445377073873,5,
+teacher_n,all_classes,consistency_on_correct.mean,98682,,,0,pending: computed after the study from saved checkpoints
+teacher_n,all_classes,consistency_on_correct.exact,98682,,,0,pending: computed after the study from saved checkpoints
+teacher_n,all_classes,consistency_on_correct.other,98682,,,0,pending: computed after the study from saved checkpoints
+teacher_n,without_6_9,in_dist_accuracy,98682,0.9904394373210506,0.0004853376992310953,5,
+teacher_n,without_6_9,rotated_accuracy.mean,98682,0.619595211419561,0.006924609751769004,5,
+teacher_n,without_6_9,rotated_accuracy.at_0,98682,0.9924561185111415,0.0005539299255891382,5,
+teacher_n,without_6_9,rotated_accuracy.exact,98682,0.36878708660110376,0.012180239829942095,5,
+teacher_n,without_6_9,rotated_accuracy.other,98682,0.6385733847877505,0.007049283868941498,5,
+teacher_n,without_6_9,consistency.mean,98682,0.6036166032507213,0.0071511499011819675,5,
+teacher_n,without_6_9,consistency.exact,98682,0.3688119838997469,0.011941586710828714,5,
+teacher_n,without_6_9,consistency.other,98682,0.6388372961533674,0.006996792393534781,5,
+teacher_n,without_6_9,invariance_kl.mean,98682,2.0962343973230495,0.03430906753380237,5,
+teacher_n,without_6_9,invariance_kl.exact,98682,3.233219637434813,0.08167612220441713,5,
+teacher_n,without_6_9,invariance_kl.other,98682,1.925686611306285,0.03387552235301187,5,
+teacher_n,without_6_9,consistency_on_correct.mean,98682,,,0,pending: computed after the study from saved checkpoints
+teacher_n,without_6_9,consistency_on_correct.exact,98682,,,0,pending: computed after the study from saved checkpoints
+teacher_n,without_6_9,consistency_on_correct.other,98682,,,0,pending: computed after the study from saved checkpoints

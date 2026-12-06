@@ -1,0 +1,337 @@
+{
+  "angle_seed": 4,
+  "on_support_range": [
+    -30.0,
+    30.0
+  ],
+  "off_support_range": [
+    -180.0,
+    180.0
+  ],
+  "teachers": {
+    "teacher_g_seed0": {
+      "checkpoint_path": "/home/sakura/Projects/equivariance-distillation/checkpoints/teacher_g_seed0_lr0.05_clipNone.pt",
+      "model": "teacher_g",
+      "width": 1.0,
+      "seed": 0,
+      "tau": 0.7260423029493579,
+      "on_support": {
+        "all_classes": {
+          "invariance_kl": 0.008947983946427188,
+          "consistency": 0.9925
+        },
+        "without_6_9": {
+          "invariance_kl": 0.006848188120781884,
+          "consistency": 0.9940045482737234
+        }
+      },
+      "off_support": {
+        "all_classes": {
+          "invariance_kl": 0.011703506160706804,
+          "consistency": 0.9908333333333333
+        },
+        "without_6_9": {
+          "invariance_kl": 0.009247244208824197,
+          "consistency": 0.9927641099855282
+        }
+      }
+    },
+    "teacher_g_seed1": {
+      "checkpoint_path": "/home/sakura/Projects/equivariance-distillation/checkpoints/teacher_g_seed1_lr0.05_clipNone.pt",
+      "model": "teacher_g",
+      "width": 1.0,
+      "seed": 1,
+      "tau": 0.748590969414446,
+      "on_support": {
+        "all_classes": {
+          "invariance_kl": 0.009775498077956113,
+          "consistency": 0.992
+        },
+        "without_6_9": {
+          "invariance_kl": 0.008011048154966912,
+          "consistency": 0.993591068844325
+        }
+      },
+      "off_support": {
+        "all_classes": {
+          "invariance_kl": 0.01119478579987897,
+          "consistency": 0.9921666666666666
+        },
+        "without_6_9": {
+          "invariance_kl": 0.009547225899734188,
+          "consistency": 0.9940045482737234
+        }
+      }
+    },
+    "teacher_g_seed2": {
+      "checkpoint_path": "/home/sakura/Projects/equivariance-distillation/checkpoints/teacher_g_seed2_lr0.05_clipNone.pt",
+      "model": "teacher_g",
+      "width": 1.0,
+      "seed": 2,
+      "tau": 0.7592496323058511,
+      "on_support": {
+        "all_classes": {
+          "invariance_kl": 0.007983068270727277,
+          "consistency": 0.9941666666666666
+        },
+        "without_6_9": {
+          "invariance_kl": 0.006697424781343662,
+          "consistency": 0.9948315071325201
+        }
+      },
+      "off_support": {
+        "all_classes": {
+          "invariance_kl": 0.010560520521798412,
+          "consistency": 0.9928333333333333
+        },
+        "without_6_9": {
+          "invariance_kl": 0.008718095716445317,
+          "consistency": 0.9946247674178209
+        }
+      }
+    },
+    "teacher_g_seed3": {
+      "checkpoint_path": "/home/sakura/Projects/equivariance-distillation/checkpoints/teacher_g_seed3_lr0.05_clipNone.pt",
+      "model": "teacher_g",
+      "width": 1.0,
+      "seed": 3,
+      "tau": 0.7624558043221272,
+      "on_support": {
+        "all_classes": {
+          "invariance_kl": 0.008652616809621632,
+          "consistency": 0.991
+        },
+        "without_6_9": {
+          "invariance_kl": 0.0067135971606305436,
+          "consistency": 0.9937978085590242
+        }
+      },
+      "off_support": {
+        "all_classes": {
+          "invariance_kl": 0.010703032389295531,
+          "consistency": 0.9916666666666667
+        },
+        "without_6_9": {
+          "invariance_kl": 0.008434777891097792,
+          "consistency": 0.9942112879884226
+        }
+      }
+    },
+    "teacher_g_seed4": {
+      "checkpoint_path": "/home/sakura/Projects/equivariance-distillation/checkpoints/teacher_g_seed4_lr0.05_clipNone.pt",
+      "model": "teacher_g",
+      "width": 1.0,
+      "seed": 4,
+      "tau": 0.74636174319666,
+      "on_support": {
+        "all_classes": {
+          "invariance_kl": 0.008742579006728372,
+          "consistency": 0.9935
+        },
+        "without_6_9": {
+          "invariance_kl": 0.006927795381463968,
+          "consistency": 0.9952449865619185
+        }
+      },
+      "off_support": {
+        "all_classes": {
+          "invariance_kl": 0.009954633951652234,
+          "consistency": 0.992
+        },
+        "without_6_9": {
+          "invariance_kl": 0.008054918382155853,
+          "consistency": 0.9940045482737234
+        }
+      }
+    },
+    "teacher_n_w0.5_seed0": {
+      "checkpoint_path": "/home/sakura/Projects/equivariance-distillation/checkpoints/teacher_n_w0.5_seed0_lr0.05_clipNone.pt",
+      "model": "teacher_n",
+      "width": 0.5,
+      "seed": 0,
+      "tau": 0.7724237041332898,
+      "on_support": {
+        "all_classes": {
+          "invariance_kl": 0.026555708897529666,
+          "consistency": 0.9903333333333333
+        },
+        "without_6_9": {
+          "invariance_kl": 0.025755396080917356,
+          "consistency": 0.9906967128385363
+        }
+      },
+      "off_support": {
+        "all_classes": {
+          "invariance_kl": 3.082351352864673,
+          "consistency": 0.5738333333333333
+        },
+        "without_6_9": {
+          "invariance_kl": 2.5380576706662223,
+          "consistency": 0.6173247880917925
+        }
+      }
+    },
+    "teacher_n_w1_seed0": {
+      "checkpoint_path": "/home/sakura/Projects/equivariance-distillation/checkpoints/teacher_n_w1_seed0_lr0.05_clipNone.pt",
+      "model": "teacher_n",
+      "width": 1.0,
+      "seed": 0,
+      "tau": 0.7394581292215179,
+      "on_support": {
+        "all_classes": {
+          "invariance_kl": 0.018182939906109783,
+          "consistency": 0.9925
+        },
+        "without_6_9": {
+          "invariance_kl": 0.017276591890148154,
+          "consistency": 0.9929708497002274
+        }
+      },
+      "off_support": {
+        "all_classes": {
+          "invariance_kl": 3.1656756943903934,
+          "consistency": 0.5753333333333334
+        },
+        "without_6_9": {
+          "invariance_kl": 2.5260587525004436,
+          "consistency": 0.6195989249534836
+        }
+      }
+    },
+    "teacher_n_w2_seed0": {
+      "checkpoint_path": "/home/sakura/Projects/equivariance-distillation/checkpoints/teacher_n_w2_seed0_lr0.05_clipNone.pt",
+      "model": "teacher_n",
+      "width": 2.0,
+      "seed": 0,
+      "tau": 0.7555640525904852,
+      "on_support": {
+        "all_classes": {
+          "invariance_kl": 0.01614760798452679,
+          "consistency": 0.9933333333333333
+        },
+        "without_6_9": {
+          "invariance_kl": 0.015282506332446372,
+          "consistency": 0.993591068844325
+        }
+      },
+      "off_support": {
+        "all_classes": {
+          "invariance_kl": 3.102340413093415,
+          "consistency": 0.5725
+        },
+        "without_6_9": {
+          "invariance_kl": 2.5176235913039653,
+          "consistency": 0.612569774653711
+        }
+      }
+    },
+    "teacher_n_w0.5_seed1": {
+      "checkpoint_path": "/home/sakura/Projects/equivariance-distillation/checkpoints/teacher_n_w0.5_seed1_lr0.05_clipNone.pt",
+      "model": "teacher_n",
+      "width": 0.5,
+      "seed": 1,
+      "tau": 0.7864186853811901,
+      "on_support": {
+        "all_classes": {
+          "invariance_kl": 0.023218256874436457,
+          "consistency": 0.9908333333333333
+        },
+        "without_6_9": {
+          "invariance_kl": 0.022165588963816554,
+          "consistency": 0.991523671697333
+        }
+      },
+      "off_support": {
+        "all_classes": {
+          "invariance_kl": 3.0829305473354336,
+          "consistency": 0.57
+        },
+        "without_6_9": {
+          "invariance_kl": 2.57018315715242,
+          "consistency": 0.6119495555096134
+        }
+      }
+    },
+    "teacher_n_w0.5_seed2": {
+      "checkpoint_path": "/home/sakura/Projects/equivariance-distillation/checkpoints/teacher_n_w0.5_seed2_lr0.05_clipNone.pt",
+      "model": "teacher_n",
+      "width": 0.5,
+      "seed": 2,
+      "tau": 0.7547942697327364,
+      "on_support": {
+        "all_classes": {
+          "invariance_kl": 0.02350052342415025,
+          "consistency": 0.9913333333333333
+        },
+        "without_6_9": {
+          "invariance_kl": 0.022285554321958195,
+          "consistency": 0.9909034525532355
+        }
+      },
+      "off_support": {
+        "all_classes": {
+          "invariance_kl": 3.1562206529132855,
+          "consistency": 0.5696666666666667
+        },
+        "without_6_9": {
+          "invariance_kl": 2.5679029699938694,
+          "consistency": 0.6127765143684102
+        }
+      }
+    },
+    "teacher_n_w0.5_seed3": {
+      "checkpoint_path": "/home/sakura/Projects/equivariance-distillation/checkpoints/teacher_n_w0.5_seed3_lr0.05_clipNone.pt",
+      "model": "teacher_n",
+      "width": 0.5,
+      "seed": 3,
+      "tau": 0.7841573984971206,
+      "on_support": {
+        "all_classes": {
+          "invariance_kl": 0.025074093304189925,
+          "consistency": 0.991
+        },
+        "without_6_9": {
+          "invariance_kl": 0.025149760205535977,
+          "consistency": 0.9913169319826338
+        }
+      },
+      "off_support": {
+        "all_classes": {
+          "invariance_kl": 3.0315116688961172,
+          "consistency": 0.577
+        },
+        "without_6_9": {
+          "invariance_kl": 2.522965661034861,
+          "consistency": 0.6202191440975812
+        }
+      }
+    },
+    "teacher_n_w0.5_seed4": {
+      "checkpoint_path": "/home/sakura/Projects/equivariance-distillation/checkpoints/teacher_n_w0.5_seed4_lr0.05_clipNone.pt",
+      "model": "teacher_n",
+      "width": 0.5,
+      "seed": 4,
+      "tau": 0.7537005059871558,
+      "on_support": {
+        "all_classes": {
+          "invariance_kl": 0.022220100316210075,
+          "consistency": 0.9928333333333333
+        },
+        "without_6_9": {
+          "invariance_kl": 0.021647592154702095,
+          "consistency": 0.9929708497002274
+        }
+      },
+      "off_support": {
+        "all_classes": {
+          "invariance_kl": 3.2231842003617506,
+          "consistency": 0.564
+        },
+        "without_6_9": {
+          "invariance_kl": 2.682697996068202,
+          "consistency": 0.60512714492454
+        }
+      }
+    }
+  }
+}

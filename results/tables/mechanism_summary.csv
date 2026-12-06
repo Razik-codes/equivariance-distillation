@@ -1,0 +1,17 @@
+teacher,support,subset,measure,mean,sd
+teacher_g,on_support,all_classes,invariance_kl,0.008820349222292117,0.0006449460674784547
+teacher_g,on_support,all_classes,consistency,0.9926333333333334,0.0012438738771363563
+teacher_g,on_support,without_6_9,invariance_kl,0.0070396107198373945,0.0005514100173612423
+teacher_g,on_support,without_6_9,consistency,0.9942939838743022,0.0007101742417745209
+teacher_g,off_support,all_classes,invariance_kl,0.010823295764666391,0.0006616008314438597
+teacher_g,off_support,all_classes,consistency,0.9919,0.0007321960878829551
+teacher_g,off_support,without_6_9,invariance_kl,0.00880045241965147,0.0006028297898012915
+teacher_g,off_support,without_6_9,consistency,0.9939218523878438,0.0006949653220579469
+teacher_n (w=0.5),on_support,all_classes,invariance_kl,0.024113736563303272,0.0017065525493228783
+teacher_n (w=0.5),on_support,all_classes,consistency,0.9912666666666666,0.0009472181492255363
+teacher_n (w=0.5),on_support,without_6_9,invariance_kl,0.023400778345386036,0.0019004105791637263
+teacher_n (w=0.5),on_support,without_6_9,consistency,0.9914823237543932,0.0008940148153995986
+teacher_n (w=0.5),off_support,all_classes,invariance_kl,3.115239684474252,0.07494558288477793
+teacher_n (w=0.5),off_support,all_classes,consistency,0.5709,0.00489273838345041
+teacher_n (w=0.5),off_support,without_6_9,invariance_kl,2.576361490983115,0.06272054688595147
+teacher_n (w=0.5),off_support,without_6_9,consistency,0.6134794293983875,0.005762069881875504
