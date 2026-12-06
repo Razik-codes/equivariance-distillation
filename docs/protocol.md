@@ -256,3 +256,11 @@ A follow-up with the full design is planned and would be a separate protocol.
   teacher − A0 difference excludes 0. Verdicts: "supported" if Holm-adjusted
   p < 0.05 and the mean difference is positive; "contradicted" if Holm-adjusted
   p < 0.05 and negative; otherwise "inconclusive".
+- 2026-12-06: run records store the git commit and dirty flag read when each record
+  was written, not when the study started. The whole study ran as one process from
+  commit b121623. Records name later commits (6068d7c, d30f949), and teacher_g_seed1
+  is marked dirty because analysis scripts were edited during that run.
+  `git diff b121623 6068d7c -- src/ scripts/run_study.py` is empty, so the code that
+  ran is identical.
+- 2026-12-06: the secondary metric "consistency on correct images" (§7) was not
+  implemented before the runs and is not reported in this version.
